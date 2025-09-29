@@ -1,0 +1,121 @@
+object Form1: TForm1
+  Left = 550
+  Height = 240
+  Top = 206
+  Width = 320
+  Caption = 'Form1'
+  ClientHeight = 240
+  ClientWidth = 320
+  DesignTimePPI = 120
+  LCLVersion = '4.2.0.0'
+  OnCreate = FormCreate
+  object DBGrid1: TDBGrid
+    Left = 11
+    Height = 125
+    Top = 128
+    Width = 250
+    Color = clWindow
+    Columns = <    
+      item
+        Title.Caption = 'Title'
+      end>
+    DataSource = DataSource1
+    TabOrder = 0
+  end
+  object DBNavigator1: TDBNavigator
+    Left = 8
+    Height = 31
+    Top = 104
+    Width = 301
+    BevelOuter = bvNone
+    ChildSizing.EnlargeHorizontal = crsScaleChilds
+    ChildSizing.EnlargeVertical = crsScaleChilds
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.ShrinkVertical = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 100
+    ClientHeight = 31
+    ClientWidth = 301
+    DataSource = DataSource1
+    Options = []
+    TabOrder = 1
+  end
+  object Button1: TButton
+    Left = 167
+    Height = 31
+    Top = 8
+    Width = 94
+    Caption = 'Button1'
+    TabOrder = 2
+    OnClick = Button1Click
+  end
+  object IBConnection1: TIBConnection
+    Connected = True
+    LoginPrompt = False
+    DatabaseName = 'C:\TAXI.FDB'
+    KeepConnection = False
+    Password = '12345'
+    Transaction = SQLTransaction1
+    UserName = 'SYSDBA'
+    HostName = 'localhost'
+    CheckTransactionParams = False
+    UseConnectionCharSetIfNone = False
+    Left = 35
+    Top = 24
+  end
+  object SQLTransaction1: TSQLTransaction
+    Active = True
+    Database = IBConnection1
+    Left = 107
+    Top = 24
+  end
+  object SQLQuery1: TSQLQuery
+    IndexName = 'DEFAULT_ORDER'
+    MaxIndexesCount = 4
+    FieldDefs = <    
+      item
+        Name = 'CLIENT_ID'
+        DataType = ftInteger
+        Precision = -1
+      end    
+      item
+        Name = 'FIRST_NAME'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'LAST_NAME'
+        DataType = ftString
+        Precision = -1
+        Size = 50
+      end    
+      item
+        Name = 'PHONE'
+        DataType = ftString
+        Precision = -1
+        Size = 20
+      end    
+      item
+        Name = 'REG_DATE'
+        DataType = ftDate
+        Precision = -1
+      end>
+    Active = True
+    Database = IBConnection1
+    Transaction = SQLTransaction1
+    SQL.Strings = (
+      ' SELECT * FROM CLIENTS'
+      ''
+    )
+    Params = <>
+    Macros = <>
+    Left = 192
+    Top = 38
+  end
+  object DataSource1: TDataSource
+    DataSet = SQLQuery1
+    Left = 264
+    Top = 16
+  end
+end
